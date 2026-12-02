@@ -16,7 +16,8 @@ installer does not include device modules.
 
 The U-WAVE module has been tested with a USB U-WAVE-R receiver and the U-WAVEPAK-BW Bluetooth bridge
 on one Windows 11 workstation. A **Simulator (demo)** port lets you try its setup and capture workflow
-without hardware.
+without hardware. The Mitutoyo software it needs and the manuals it is based on are listed under
+[Mitutoyo reference documents](#mitutoyo-reference-documents).
 
 Hardware testing has been limited. Treat results as a preview, not a guarantee of hardware
 compatibility or production-inspection suitability. See the module's
@@ -73,3 +74,36 @@ brand or type of measuring device.
 
 Start with the SDK's [README](https://github.com/tjd10684-bit/Open-ERP-Module-SDK#readme) and its
 [simulated gauge example](https://github.com/tjd10684-bit/Open-ERP-Module-SDK/tree/main/examples/simulated-gauge).
+
+## Mitutoyo reference documents
+
+The U-WAVE module communicates with Mitutoyo's receiver and Bluetooth software as described in
+Mitutoyo's published manuals. Download the manuals and software from Mitutoyo; Open ERP and the U-WAVE
+module do not include them, and Mitutoyo's own terms apply. We are not affiliated with Mitutoyo.
+
+| Manual | What the module uses from it |
+| --- | --- |
+| [U-WAVEPAK User's Manual](https://manual.mitutoyo.co.jp/download/pdf?id=78247&type=inc), No. 99MAL216A10 (PDF) | USB U-WAVE-R receiver: the virtual COM port settings and the receiver's communication packets (Appendix 6.1) |
+| [U-WAVEPAK-BW Setup Manual](https://mitutoyo.eu/application/files/7417/5267/2586/99MAL128A4_U-WAVEPAK-BW_Setupmanual.pdf), No. 99MAL128A4 (PDF) | Bluetooth U-WAVE modules: installing U-WAVEPAK-BW, Event driven readings held for other programs, and matching COM port and channel settings |
+
+Mitutoyo software:
+
+- [U-WAVEPAK](https://www2.mitutoyo.co.jp/eng/contact/products/u-wave/thanks2.cgi?action=comp), for
+  the USB U-WAVE-R receiver. The module needs the receiver's virtual COM driver; the User's Manual
+  explains how to install it. Close U-WAVEPAK while using the module, because only one program can
+  use the receiver's port at a time.
+- [U-WAVEPAK-BW](https://www.mitutoyo.co.jp/downloads/software-drivers/u-wavepak-bw/) (page in
+  Japanese), for Bluetooth U-WAVE modules. Keep it running; the module reads through it.
+
+Notes:
+
+- The Bluetooth setup manual explains how other programs connect to U-WAVEPAK-BW but does not list
+  the commands they send. The module's Bluetooth support was confirmed by testing, not from a
+  published command list.
+- This edition of the U-WAVEPAK User's Manual lists Windows versions up to Windows 10. Our testing on
+  Windows 11 is not a statement of Mitutoyo support.
+- Mitutoyo may move or revise these documents. The module's
+  [REFERENCES.md](https://github.com/tjd10684-bit/U-wave-module/blob/main/REFERENCES.md) lists the
+  manual sections it relies on, and
+  [PROTOCOL_NOTES.md](https://github.com/tjd10684-bit/U-wave-module/blob/main/PROTOCOL_NOTES.md)
+  summarizes them.
