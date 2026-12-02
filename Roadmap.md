@@ -45,6 +45,12 @@ needed with more hardware, including in-app module updates and wireless connecti
 
 ## Planned
 
+### Wired Mitutoyo measurement module
+
+Plan to add a measurement module for wired Mitutoyo instruments, complementing the experimental
+U-WAVE wireless module. The supported instrument models and connection method have not yet been
+selected; compatibility and hardware will need testing.
+
 ### Simultaneous multi-user database support
 
 Allow several computers to work in the same company database at the same time using PostgreSQL, while
