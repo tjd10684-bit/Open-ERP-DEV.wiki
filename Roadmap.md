@@ -3,6 +3,10 @@
 This page shows the direction of Open ERP. It is not a release schedule: items are listed without
 promised dates, and plans may change as testing and feedback come in.
 
+Most updates are driven by feedback from people testing Open ERP or by friction points we encounter
+while using it in our own shop. Those practical fixes and workflow improvements shape priorities
+alongside the longer-term plans below.
+
 | Status | Meaning |
 | --- | --- |
 | **Available for testing** | Included in a published release and needs real-world feedback |
@@ -50,7 +54,12 @@ The proposed design has each Open ERP computer connect directly to a PostgreSQL 
 considered ready, it must handle simultaneous edits, transactions, database updates, user access and
 reliable backups, and include an approachable server setup guide.
 
-This is a pre-1.0 milestone and is not yet implemented.
+This is a pre-1.0 milestone. To test it in practice, we plan to build a small-scale server to host
+PostgreSQL and connect multiple Open ERP computers to it. **We have not purchased the server hardware
+yet.**
+
+We will document the hardware we use for the implementation, together with the setup and testing
+results. This is a plan for testing, not a tested server recommendation.
 
 ### A shop-wide default for assembly pricing
 
