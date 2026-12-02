@@ -120,6 +120,13 @@ The separate **Packing labels** setting offers:
 This setting applies to packing-label PDFs and PNGs, including their Downloads copies.
 It does **not** make the other reports monochrome or change the stored logo.
 
+**Our label printer is not a full-color printer.** The **Brother QL-800** uses thermal media, and
+its printed colors depend on the compatible roll installed. We use **DK-2251 black/red-on-white
+thermal paper**, so our labels print **black and red on a white background**. Open ERP's **Color**
+setting cannot add colors that the printer and media do not support; other image colors may be
+converted or lost. See the [printer color settings](Hardware-and-Accessories#color) for matching
+P-touch Editor to the roll.
+
 | Color packing label | Monochrome packing label |
 | --- | --- |
 | ![Fictional packing label with a red customer heading and a red and black logo](https://raw.githubusercontent.com/wiki/tjd10684-bit/Open-ERP-DEV/images/packing-label-color.png) | ![The same fictional packing label with black text and a grayscale logo](https://raw.githubusercontent.com/wiki/tjd10684-bit/Open-ERP-DEV/images/packing-label-monochrome.png) |

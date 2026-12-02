@@ -42,10 +42,20 @@ Each label is saved as a PNG image. You can also find it in your Windows **Downl
 
 ### Color
 
-DK-2251 prints only black and red. In **Database > Company Profile**, **Packing labels** can be set to:
+The QL-800 uses direct thermal printing, not ink cartridges. The available printed colors depend
+on the compatible label roll installed. We use **DK-2251 black/red-on-white thermal paper**, which
+produces **black and red on a white background**, not full-color output.
+
+In **Database > Company Profile**, **Packing labels** can be set to:
 
 - **Color:** headings use the company color. Colors other than red may be converted or lost.
 - **Monochrome:** black text and a grayscale logo.
+
+These options change the generated artwork, not the printer's media capabilities. With DK-2251
+loaded, keep the **Black/Red** media setting in P-touch Editor/the printer driver even when the
+artwork is monochrome, as described in
+[Brother's two-color printing instructions](https://support.brother.com/g/b/faqend.aspx?c=us&lang=en&prod=lpql800eus&faqid=faqp00100320_000).
+Print a test label after changing the roll or print settings.
 
 ### Ready-made P-touch layouts
 
