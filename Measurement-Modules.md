@@ -16,7 +16,8 @@ installer does not include device modules.
 
 The U-WAVE module has been tested with a USB U-WAVE-R receiver and the U-WAVEPAK-BW Bluetooth bridge
 on one Windows 11 workstation. A **Simulator (demo)** port lets you try its setup and capture workflow
-without hardware. The Mitutoyo software it needs and the manuals it is based on are listed under
+without hardware. It was built only from Mitutoyo's publicly available manuals and our own testing;
+no Mitutoyo software was decompiled. The manuals and the Mitutoyo software it needs are listed under
 [Mitutoyo reference documents](#mitutoyo-reference-documents).
 
 Hardware testing has been limited. Treat results as a preview, not a guarantee of hardware
@@ -77,9 +78,14 @@ Start with the SDK's [README](https://github.com/tjd10684-bit/Open-ERP-Module-SD
 
 ## Mitutoyo reference documents
 
-The U-WAVE module communicates with Mitutoyo's receiver and Bluetooth software as described in
-Mitutoyo's published manuals. Download the manuals and software from Mitutoyo; Open ERP and the U-WAVE
-module do not include them, and Mitutoyo's own terms apply. We are not affiliated with Mitutoyo.
+The U-WAVE module was built only from information Mitutoyo makes publicly available: the manuals and
+software pages listed below, plus testing on our own hardware. We did not decompile, disassemble or
+modify any Mitutoyo software, driver or firmware, and we did not capture or copy the communication of
+Mitutoyo programs. The module connects through the virtual COM ports that Mitutoyo's manuals describe
+for other programs to use.
+
+Download the manuals and software from Mitutoyo; Open ERP and the U-WAVE module do not include them,
+and Mitutoyo's own terms apply. We are not affiliated with Mitutoyo.
 
 | Manual | What the module uses from it |
 | --- | --- |
@@ -98,8 +104,9 @@ Mitutoyo software:
 Notes:
 
 - The Bluetooth setup manual explains how other programs connect to U-WAVEPAK-BW but does not list
-  the commands they send. The module's Bluetooth support was confirmed by testing, not from a
-  published command list.
+  the commands they send. The module sends U-WAVEPAK-BW the same information and measurement
+  requests that the User's Manual documents for the USB receiver, and testing on our own Bluetooth
+  hardware confirmed that U-WAVEPAK-BW answers them.
 - This edition of the U-WAVEPAK User's Manual lists Windows versions up to Windows 10. Our testing on
   Windows 11 is not a statement of Mitutoyo support.
 - Mitutoyo may move or revise these documents. The module's
