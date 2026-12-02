@@ -21,7 +21,8 @@ no Mitutoyo software was decompiled. The manuals and the Mitutoyo software it ne
 [Mitutoyo reference documents](#mitutoyo-reference-documents).
 
 Hardware testing has been limited. Treat results as a preview, not a guarantee of hardware
-compatibility or production-inspection suitability. See the module's
+compatibility or production-inspection suitability. See the
+[U-WAVE Setup and Troubleshooting](U-WAVE-Setup-and-Troubleshooting) guide and the module's
 [validation plan](https://github.com/tjd10684-bit/U-wave-module/blob/main/VALIDATION_PLAN.md).
 
 ## Install a module
