@@ -9,9 +9,11 @@ manufacturers or sellers; links are provided only to identify the products.
 
 | Accessory | What we use | Used for |
 | --- | --- | --- |
-| Label printer | [Brother QL-800](https://www.brother-usa.com/products/ql800) | Material tags, packing labels and stock labels |
+| Label printer | [Brother QL-800](https://www.brother-usa.com/products/ql800) | Material labels, packing labels and stock labels |
 | Label roll | [Brother DK-2251](https://www.brother-usa.com/products/dk2251), 62 mm continuous, black and red on white | All Open ERP labels |
-| Barcode scanner | [Tera D5100Y](https://tera-digital.com/products/2d-usb-barcode-scanner-d5100y) 2D USB wired scanner | Travelers, material tags and tool asset tags |
+| Material tags | 3D-printed trade size 3 tags (3.75 x 1.875 in) from the support files | Tagging bar stock and other material |
+| Tag ties | [McMaster-Carr 2010T14](https://www.mcmaster.com/2010T14/), 7-1/2 in galvanized steel wire | Tying material tags to material |
+| Barcode scanner | [Tera D5100Y](https://tera-digital.com/products/2d-usb-barcode-scanner-d5100y) 2D USB wired scanner | Travelers, material labels and tool asset tags |
 | Foot pedal | [3-key USB programmable foot pedal](https://www.amazon.com/dp/B0BRZ9W3JQ) | Hands-free Remeasure, Capture and Next Part during inspection |
 | Measurement devices | Mitutoyo U-WAVE | See [Measurement Modules](Measurement-Modules) |
 
@@ -22,7 +24,7 @@ Open ERP creates label images; it does not send them to the printer. Print them 
 
 | Label | Where to create it | Size |
 | --- | --- | --- |
-| Material tag | Material Certificates: select a saved certificate, then **Material Label...** | 62 x 88 mm |
+| Material label | Material Certificates: select a saved certificate, then **Material Label...** | 62 x 88 mm |
 | Packing labels, one per invoice line | Invoice Builder: **Packing Labels...** | 62 x 62 mm |
 | Stock label | Crystal Ball, Projections table: right-click a part, then **Print Stock Label...** | 62 x 25 mm |
 
@@ -33,7 +35,8 @@ Each label is saved as a PNG image. You can also find it in your Windows **Downl
 
 1. Load a **DK-2251** 62 mm continuous roll.
 2. In P-touch Editor, import the **PNG image**, not the PDF.
-3. Set the image to the size in the table above, with a matching label length.
+3. Set the image to the size in the table above, with a matching label length, or use a
+   [ready-made layout](#ready-made-p-touch-layouts).
 4. Print at **Actual Size / 100%**, not Fit to Page.
 5. Print and scan one test label before printing a batch.
 
@@ -48,14 +51,36 @@ DK-2251 prints only black and red. In **Database > Company Profile**, **Packing 
 
 The optional
 [label and tag support files](https://github.com/tjd10684-bit/Open-ERP-Downloads/blob/main/support-files/Open-ERP-Label-and-Tag-Support-Files.zip)
-contain P-touch Editor layouts for packing labels and material tags, and 3D-printable trade size 3 tag
-models with one or two holes. They are not required to use Open ERP.
+contain P-touch Editor layouts for the QL-800 and 62 mm continuous tape:
+
+- `OPENERP=PACKING.lbx` for packing labels
+- `OPENERP=MATERIAL.lbx` for material labels
+
+Open the matching layout in P-touch Editor and place the generated PNG on it before printing. The
+same zip contains the [3D-printable material tags](#material-tags-and-tag-ties). The support files are
+not required to use Open ERP.
+
+## Material tags and tag ties
+
+The [support files](https://github.com/tjd10684-bit/Open-ERP-Downloads/blob/main/support-files/Open-ERP-Label-and-Tag-Support-Files.zip)
+include models for 3D-printing material tags. Both are trade size 3 tags, 3.75 x 1.875 in
+(about 95 x 48 mm), in STEP format:
+
+- `TRADE SIZE 3 TAG.step`: one tie hole
+- `TRADE SIZE 3 TAG DOUBLE HOLE.step`: two tie holes
+
+Open them in a CAD program or a slicer that accepts STEP files, or export them to STL for printing.
+
+We tie the tags to bar stock and other material with
+[McMaster-Carr 2010T14](https://www.mcmaster.com/2010T14/) tag ties: 7-1/2 in galvanized steel wire,
+0.018 in diameter, sold in packs of 1,000. Wrap a tie through the tag's hole and twist it to secure
+the tag.
 
 ## Barcode scanner: Tera D5100Y
 
 Open ERP reads scans typed by a handheld scanner. It has no camera scanning. A suitable scanner:
 
-- reads **QR codes** (travelers and material tags) and **Code 128** barcodes (stock labels);
+- reads **QR codes** (travelers and material labels) and **Code 128** barcodes (stock labels);
 - works as a **USB keyboard**, so it needs no driver;
 - adds an **Enter** after each scan, so Open ERP looks up the code automatically.
 
@@ -64,7 +89,7 @@ Click in the scan field before scanning; Open ERP does not capture scans in the 
 | Scan | Where |
 | --- | --- |
 | Traveler QR code | Quality Builder > Job Info > **Scan Traveler**, or Invoice Builder > **Scan Traveler** |
-| Material tag QR code | Quality Builder > Job Info > **Scan Material Tag** |
+| Material label QR code | Quality Builder > Job Info > **Scan Material Tag** |
 | Tool asset tag | Metrology Library > **Find by Asset Tag** |
 
 If a scanner does not add Enter, click **Use Traveler**, **Use Tag** or **Find & Edit** after

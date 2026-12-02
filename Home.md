@@ -34,8 +34,8 @@ inspection.
 - **[Getting Started](Getting-Started):** download, install and explore the example shop.
 - **[Roadmap](Roadmap):** what is available for testing, what is planned and what is being explored.
 - **[Measurement Modules](Measurement-Modules):** connect supported gauges or build your own module.
-- **[Hardware and Accessories](Hardware-and-Accessories):** the label printer, barcode scanner and
-  foot pedal we use, and how to set them up.
+- **[Hardware and Accessories](Hardware-and-Accessories):** the label printer, material tags, barcode
+  scanner and foot pedal we use, and how to set them up.
 
 ## Project repositories
 
