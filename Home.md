@@ -1,1 +1,59 @@
-Welcome to the Open-ERP-DEV wiki!
+# Open ERP
+
+Open ERP is a free, open-source Windows desktop suite for small machine shops. It brings part
+costing, quotes, customer orders, jobs, inspection, scheduling, invoicing and business records into
+one application.
+
+> **Project status:** Open ERP is in active pre-1.0 development and is released for testing.
+> Expect changes between releases, and keep independent backups of important data. "Open ERP" is a
+> working name; a permanent name will be chosen before a wider public release.
+
+## Your business. Your data. Your files.
+
+Open ERP organizes your information; it does not own it.
+
+- Records are stored in an ordinary SQLite database file that you choose and control.
+- Recovery snapshots include readable JSON exports of those records.
+- Drawings, certificates, inspection workbooks and other documents remain ordinary files in your
+  document folder.
+
+## What it covers
+
+| Area | Modules |
+| --- | --- |
+| **Job Pipeline** | Part Builder, Quote Builder, PO Builder, Job Builder, Quality Builder, Invoice Builder |
+| **Planning & Reports** | Master Schedule, Crystal Ball, Material Planner |
+| **Business Operations** | Employee Registry, Time Tracker, Contact Registry, Sales, Expense Tracker, Finance |
+| **Quality & Tooling** | Metrology Library, Material Certificates, Tooling Library |
+
+Optional [measurement modules](Measurement-Modules) can request readings from supported gauges during
+inspection.
+
+## Start here
+
+- **[Getting Started](Getting-Started):** download, install and explore the example shop.
+- **[Roadmap](Roadmap):** what is available for testing, what is planned and what is being explored.
+- **[Measurement Modules](Measurement-Modules):** connect supported gauges or build your own module.
+
+## Project repositories
+
+| Repository | Purpose |
+| --- | --- |
+| [Open-ERP-DEV](https://github.com/tjd10684-bit/Open-ERP-DEV) | Source code, tests, developer documentation and issues |
+| [Open-ERP-Downloads](https://github.com/tjd10684-bit/Open-ERP-Downloads/releases) | Windows installers, release notes, checksums and source archives |
+| [Open-ERP-Module-SDK](https://github.com/tjd10684-bit/Open-ERP-Module-SDK) | MIT-licensed toolkit for writing measurement modules |
+| [U-wave-module](https://github.com/tjd10684-bit/U-wave-module) | Experimental Mitutoyo U-WAVE measurement module |
+
+## Questions, problems and ideas
+
+Use [Open-ERP-DEV issues](https://github.com/tjd10684-bit/Open-ERP-DEV/issues). Include the version
+shown in the Open ERP window title, what you expected and the steps that led to the problem.
+
+**Do not post real customer, supplier, employee, financial or part information.** Use the example
+database or made-up details in descriptions and screenshots.
+
+## License
+
+Open ERP is licensed under the
+[GNU Affero General Public License v3.0 or later](https://github.com/tjd10684-bit/Open-ERP-DEV/blob/main/LICENSE).
+Copyright © 2026 TD Manufacturing. Each release includes the matching source archive.
