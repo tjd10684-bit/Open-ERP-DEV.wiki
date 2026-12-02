@@ -11,7 +11,7 @@ manufacturers or sellers; links are provided only to identify the products.
 | --- | --- | --- |
 | Label printer | [Brother QL-800](https://www.brother-usa.com/products/ql800) | Material labels, packing labels and stock labels |
 | Label roll | [Brother DK-2251](https://www.brother-usa.com/products/dk2251), 62 mm continuous, black and red on white | All Open ERP labels |
-| Material tags | 3D-printed trade size 3 tags (3.75 x 1.875 in) from the support files | Tagging bar stock and other material |
+| Material tags | 3D-printed tags from the support files, sized to fit a material label | Tagging bar stock and other material |
 | Tag ties | [McMaster-Carr 2010T14](https://www.mcmaster.com/2010T14/), 7-1/2 in galvanized steel wire | Tying material tags to material |
 | Barcode scanner | [Tera D5100Y](https://tera-digital.com/products/2d-usb-barcode-scanner-d5100y) 2D USB wired scanner | Travelers, material labels and tool asset tags |
 | Foot pedal | [3-key USB programmable foot pedal](https://www.amazon.com/dp/B0BRZ9W3JQ) | Hands-free Remeasure, Capture and Next Part during inspection |
@@ -63,11 +63,15 @@ not required to use Open ERP.
 ## Material tags and tag ties
 
 The [support files](https://github.com/tjd10684-bit/Open-ERP-Downloads/blob/main/support-files/Open-ERP-Label-and-Tag-Support-Files.zip)
-include models for 3D-printing material tags. Both are trade size 3 tags, 3.75 x 1.875 in
-(about 95 x 48 mm), in STEP format:
+include models for 3D-printing material tags, in STEP format. The tags are sized so a 62 x 88 mm
+material label fits with no trimming. Each tag is about 2.6 x 4.4 in (66 x 111 mm), with the tie
+hole at one end:
 
-- `TRADE SIZE 3 TAG.step`: one tie hole
-- `TRADE SIZE 3 TAG DOUBLE HOLE.step`: two tie holes
+- `TRADE SIZE 3 TAG.step`: one 1/4 in tie hole
+- `TRADE SIZE 3 TAG DOUBLE HOLE.step`: two 1/4 in tie holes
+
+The files are named after trade size 3 shipping tags, but the tags are larger than a standard #3 tag
+(3-3/4 x 1-7/8 in) so that the label fits.
 
 Open them in a CAD program or a slicer that accepts STEP files, or export them to STL for printing.
 
