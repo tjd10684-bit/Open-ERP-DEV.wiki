@@ -32,6 +32,10 @@ inspection.
 ## Start here
 
 - **[Getting Started](Getting-Started):** download, install and explore the example shop.
+- **[Company Setup](Company-Setup):** start your business database, add a logo and choose report colors.
+- **[Files and Folders](Files-and-Folders):** where your database, documents and other files are saved.
+- **[Backups and Google Drive](Backups-and-Google-Drive):** protect your records and documents, with
+  links to Google's desktop setup guides.
 - **[Roadmap](Roadmap):** what is available for testing, what is planned and what is being explored.
 - **[Measurement Modules](Measurement-Modules):** connect supported gauges or build your own module.
 - **[Hardware and Accessories](Hardware-and-Accessories):** the label printer, material tags, barcode

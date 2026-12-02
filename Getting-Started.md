@@ -58,6 +58,10 @@ Do not create a new database unless you intend to start a separate set of record
 Open ERP also uses a document folder for drawings, certificates, inspection workbooks and other files.
 If it cannot find the folder, use **Database > Document Folder... > Locate...**.
 
+Follow [Company Setup](Company-Setup) to create your business database, set the document folder,
+add a logo and choose report colors. [Files and Folders](Files-and-Folders) explains the layout
+and where each type of file is saved.
+
 ## Backups and recovery
 
 With automatic backups enabled, Open ERP creates a recovery snapshot hourly and when it closes.
@@ -69,6 +73,9 @@ Snapshots are saved beside the database in `<database-name>_backups`.
 
 **Database snapshots do not include external documents.** Back up the document folder separately, and
 keep at least one backup outside the folder used for daily work.
+
+See [Backups and Google Drive](Backups-and-Google-Drive) for retention, extra copies, recovery checks
+and official Google Drive for desktop setup links.
 
 ## One computer at a time
 

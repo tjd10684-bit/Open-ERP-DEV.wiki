@@ -2,6 +2,9 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Company Setup](Company-Setup)
+- [Files and Folders](Files-and-Folders)
+- [Backups and Google Drive](Backups-and-Google-Drive)
 - [Roadmap](Roadmap)
 - [Measurement Modules](Measurement-Modules)
 - [Hardware and Accessories](Hardware-and-Accessories)
