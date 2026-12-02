@@ -3,9 +3,9 @@
 Open ERP runs on an ordinary 64-bit Windows PC and needs no special hardware. Reports, travelers and
 invoices are PDF files that print on any printer.
 
-This page lists the accessories we use in our shop and how we set them up. Other devices that work
-the same way should also work, but these are the ones we use. We are not affiliated with these
-manufacturers or sellers; links are provided only to identify the products.
+The table below lists the accessories we use in our shop. The sections explain their setup and
+identify untested alternatives separately. We are not affiliated with these manufacturers or
+sellers; links are provided only to identify the products.
 
 | Accessory | What we use | Used for |
 | --- | --- | --- |
@@ -69,6 +69,26 @@ contain P-touch Editor layouts for the QL-800 and 62 mm continuous tape:
 Open the matching layout in P-touch Editor and place the generated PNG on it before printing. The
 same zip contains the [3D-printable material tags](#material-tags-and-tag-ties). The support files are
 not required to use Open ERP.
+
+## Full-color alternative: Brother VC-500W
+
+If you need full-color labels, the
+[Brother VC-500W](https://www.brother-usa.com/p/desktop-label-printers/VC500W) is an option to
+consider. It uses ZINK paper to produce full-color output without ink cartridges and works with
+P-touch Editor. It takes CZ-series rolls, not the DK rolls used by our QL-800.
+
+**We have not tested this printer with Open ERP.** Its maximum roll width is **50 mm**, using
+the [CZ-1005 roll](https://www.brother-usa.com/p/label-printer-rolls/CZ1005), while Open ERP's
+current material, packing and stock label outputs are **62 mm wide**.
+
+Users must **resize or rework the exported label images/layouts to fit the narrower media**.
+For example, size an imported PNG to fit the chosen roll's printable area in P-touch Editor;
+selecting a different printer does not resize Open ERP's generated files. The supplied 62 mm
+QL-800 layouts are not ready-to-use VC-500W layouts.
+
+Preserve the artwork's proportions and check text size, margins and barcode/QR readability.
+Print and scan a sample before producing a batch: shrinking a label also shrinks its lettering
+and codes. This is an alternative to evaluate, not a tested drop-in replacement for our setup.
 
 ## Material tags and tag ties
 
