@@ -4,6 +4,7 @@
 - [Getting Started](Getting-Started)
 - [Roadmap](Roadmap)
 - [Measurement Modules](Measurement-Modules)
+- [Hardware and Accessories](Hardware-and-Accessories)
 
 ### Links
 

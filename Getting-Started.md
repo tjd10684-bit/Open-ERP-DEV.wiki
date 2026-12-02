@@ -98,4 +98,4 @@ using the database to be updated before anyone uses their new features.
 
 The [label and tag support files](https://github.com/tjd10684-bit/Open-ERP-Downloads/blob/main/support-files/Open-ERP-Label-and-Tag-Support-Files.zip)
 contain Brother P-touch Editor layouts and 3D-printable tag models. They are not required to install
-or use Open ERP.
+or use Open ERP. See [Hardware and Accessories](Hardware-and-Accessories) for label printer settings.

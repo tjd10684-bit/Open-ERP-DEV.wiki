@@ -1,0 +1,100 @@
+# Hardware and Accessories
+
+Open ERP runs on an ordinary 64-bit Windows PC and needs no special hardware. Reports, travelers and
+invoices are PDF files that print on any printer.
+
+This page lists the accessories we use in our shop and how we set them up. Other devices that work
+the same way should also work, but these are the ones we use. We are not affiliated with these
+manufacturers or sellers; links are provided only to identify the products.
+
+| Accessory | What we use | Used for |
+| --- | --- | --- |
+| Label printer | [Brother QL-800](https://www.brother-usa.com/products/ql800) | Material tags, packing labels and stock labels |
+| Label roll | [Brother DK-2251](https://www.brother-usa.com/products/dk2251), 62 mm continuous, black and red on white | All Open ERP labels |
+| Barcode scanner | [Tera D5100Y](https://tera-digital.com/products/2d-usb-barcode-scanner-d5100y) 2D USB wired scanner | Travelers, material tags and tool asset tags |
+| Foot pedal | [3-key USB programmable foot pedal](https://www.amazon.com/dp/B0BRZ9W3JQ) | Hands-free Remeasure, Capture and Next Part during inspection |
+| Measurement devices | Mitutoyo U-WAVE | See [Measurement Modules](Measurement-Modules) |
+
+## Label printer: Brother QL-800
+
+Open ERP creates label images; it does not send them to the printer. Print them from Brother's
+**P-touch Editor**.
+
+| Label | Where to create it | Size |
+| --- | --- | --- |
+| Material tag | Material Certificates: select a saved certificate, then **Material Label...** | 62 x 88 mm |
+| Packing labels, one per invoice line | Invoice Builder: **Packing Labels...** | 62 x 62 mm |
+| Stock label | Crystal Ball, Projections table: right-click a part, then **Print Stock Label...** | 62 x 25 mm |
+
+Each label is saved as a PNG image. You can also find it in your Windows **Downloads** folder under
+**Open ERP - Material Labels**, **Open ERP - Packing Slips** or **Open ERP - Stock Labels**.
+
+### Printing a label
+
+1. Load a **DK-2251** 62 mm continuous roll.
+2. In P-touch Editor, import the **PNG image**, not the PDF.
+3. Set the image to the size in the table above, with a matching label length.
+4. Print at **Actual Size / 100%**, not Fit to Page.
+5. Print and scan one test label before printing a batch.
+
+### Color
+
+DK-2251 prints only black and red. In **Database > Company Profile**, **Packing labels** can be set to:
+
+- **Color:** headings use the company color. Colors other than red may be converted or lost.
+- **Monochrome:** black text and a grayscale logo.
+
+### Ready-made P-touch layouts
+
+The optional
+[label and tag support files](https://github.com/tjd10684-bit/Open-ERP-Downloads/blob/main/support-files/Open-ERP-Label-and-Tag-Support-Files.zip)
+contain P-touch Editor layouts for packing labels and material tags, and 3D-printable trade size 3 tag
+models with one or two holes. They are not required to use Open ERP.
+
+## Barcode scanner: Tera D5100Y
+
+Open ERP reads scans typed by a handheld scanner. It has no camera scanning. A suitable scanner:
+
+- reads **QR codes** (travelers and material tags) and **Code 128** barcodes (stock labels);
+- works as a **USB keyboard**, so it needs no driver;
+- adds an **Enter** after each scan, so Open ERP looks up the code automatically.
+
+Click in the scan field before scanning; Open ERP does not capture scans in the background.
+
+| Scan | Where |
+| --- | --- |
+| Traveler QR code | Quality Builder > Job Info > **Scan Traveler**, or Invoice Builder > **Scan Traveler** |
+| Material tag QR code | Quality Builder > Job Info > **Scan Material Tag** |
+| Tool asset tag | Metrology Library > **Find by Asset Tag** |
+
+If a scanner does not add Enter, click **Use Traveler**, **Use Tag** or **Find & Edit** after
+scanning. A stock label's barcode types the part number, without its revision, into whichever field
+is selected.
+
+## Foot pedal: 3-key USB programmable pedal
+
+A programmable foot pedal sends keyboard shortcuts, so your hands can stay on the part and gauge during
+inspection. Program each pedal with the pedal's own setup software. We use this layout:
+
+| Pedal | Sends | Action in Quality Builder |
+| --- | --- | --- |
+| Left | Ctrl+R | **Remeasure:** retry the current reading |
+| Middle | Ctrl+M | **Capture:** request a reading from a measurement module |
+| Right | Ctrl+N | **Next Part:** move on after the current part is Complete |
+
+When programming the pedal:
+
+- Make each pedal send one complete key press and release.
+- Do not add Enter or Space, a repeat or a macro.
+- Do not assign Enter or Space to a pedal: they can submit a reading or press the focused button.
+
+When using it:
+
+- The shortcuts work in Quality Builder's **Inspection** and **In Process** views. After clicking the
+  drawing window to zoom or pan, click back into the inspection view.
+- **Capture** needs a [measurement module](Measurement-Modules) and **Input** set to **Capture**.
+- **Next Part** does nothing until the current part is Complete. If pressed too early, release the
+  pedal and press it again once the part is Complete.
+- In other programs these keys do other things. For example, Ctrl+R may refresh a web browser.
+
+The **Keyboard Shortcuts and Foot Pedals** section of **Help > User Guide...** lists every shortcut.

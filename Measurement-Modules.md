@@ -50,7 +50,8 @@ readings.
 4. Choose **Capture (Ctrl+M)** or press **Ctrl+M** to request a reading from the current
    characteristic's assigned instrument.
 
-A foot pedal can send Ctrl+M. The captured value is checked in the same way as a typed reading.
+A [foot pedal](Hardware-and-Accessories#foot-pedal-3-key-usb-programmable-pedal) can send Ctrl+M. The
+captured value is checked in the same way as a typed reading.
 
 ## Module updates
 
