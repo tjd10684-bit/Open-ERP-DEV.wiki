@@ -43,6 +43,17 @@ The experimental Mitutoyo U-WAVE module can request readings during inspection. 
 needed with more hardware, including in-app module updates and wireless connection behavior. See
 [Measurement Modules](Measurement-Modules).
 
+### Optional assistant integration
+
+Open ERP 0.2.20 added an opt-in Agent API, so a separately installed assistant such as
+[Edgar](https://github.com/tjd10684-bit/Agent-Edgar) can answer questions from a **training
+database**. It follows the signed-in employee's module permissions, can open modules and saved
+records, and proposes build-step edits for review in Part Builder. Adding open PO lines to a weekly
+Material Planner plan saves after approval in the assistant's chat.
+
+The Agent API is off by default. Use it only with a disposable training database, not live shop
+data. A paired assistant may send returned data to its selected AI model.
+
 ## Planned
 
 ### Wired Mitutoyo measurement module
@@ -60,12 +71,62 @@ The proposed design has each Open ERP computer connect directly to a PostgreSQL 
 considered ready, it must handle simultaneous edits, transactions, database updates, user access and
 reliable backups, and include an approachable server setup guide.
 
-This is a pre-1.0 milestone. To test it in practice, we plan to build a small-scale server to host
-PostgreSQL and connect multiple Open ERP computers to it. **We have not purchased the server hardware
-yet.**
+This is a pre-1.0 milestone. We are about to start planning the move to PostgreSQL on a Linux
+server: a small, always-on tower in our shop that hosts the database for the other Open ERP
+computers. Computers outside the shop would reach it through a VPN; the database would not be
+exposed to the internet. **We have not purchased the server hardware yet.**
+
+Before our own records move, we plan to test with made-up data: copying an SQLite database to
+PostgreSQL, several people working at once, and restoring from backups. Backups would run
+automatically to an external drive, with an encrypted copy kept off-site.
 
 We will document the hardware we use for the implementation, together with the setup and testing
 results. This is a plan for testing, not a tested server recommendation.
+
+### Open ERP on Linux, with a Linux installer
+
+Open ERP is written in Python with Tkinter screens, and much of its code already allows for Linux,
+but it has not yet been run or tested there. The shop server may also be used as a shop-floor Open
+ERP terminal, so we plan to test Open ERP on it once the hardware is in place.
+
+Work we expect before Linux is supported:
+
+- Open PDFs and folders with the desktop's default applications.
+- Offer Linux updates in the update check, instead of the Windows installer.
+- Start the optional assistant from Open ERP on Linux.
+- Publish a Linux installer with checksums and the matching source archive, like the Windows
+  releases. The package format has not been chosen.
+
+Expected limitations:
+
+- Google Drive for desktop is not available on Linux. Linux computers would use the PostgreSQL
+  server and a local or network document folder, not a Drive-synced database file.
+- The U-WAVE measurement module relies on Mitutoyo's Windows software, so it is expected to remain
+  Windows-only.
+
+### A local AI model on the shop server
+
+The [assistant integration](#optional-assistant-integration) works with a separately installed
+assistant such as Edgar, which can already use an OpenAI-compatible model server such as Ollama. We
+plan to run its language model on a GPU in the same Linux server as PostgreSQL, so questions and
+business information stay on our own hardware.
+
+The current direction is:
+
+- Use an existing open-weight language model; we will not train one from scratch.
+- Get live facts from Open ERP rather than relying on the model's memory.
+- Use it with live shop data only after the PostgreSQL server is in place and the Agent API has
+  been reviewed for live data. Today it is limited to training databases.
+- Keep Open ERP's own permission and safety checks in charge, show proposed changes for approval,
+  and never give the assistant unrestricted database access.
+- Later uses could include reading drawings, PDFs and images, and answering spoken questions.
+
+A separate monitoring service would watch the server's cooling. If cooling fails, the assistant
+would go offline with a notice to users and stop taking new work, and we would be alerted. Open ERP
+would stay available while temperatures remain safe, and the server would shut down cleanly if they
+keep rising.
+
+No model has been chosen.
 
 ### A shop-wide default for assembly pricing
 
@@ -88,19 +149,24 @@ The guide could highlight the relevant controls, advance when a task is complete
 Skip, Explain and End. Its information would come from reviewed help content. Any mascot would be an
 original character; its design has not been chosen.
 
-### Optional AI assistant
+### Shop-floor terminal with the assistant
 
-An optional assistant could answer questions about Open ERP and its records in plain language.
+A shared shop-floor computer where employees sign in with their own employee number, ask the
+assistant questions such as a part's cut length, send messages to coworkers and request changes.
 
-The current direction is:
+- A new Agent Terminal role would show the same screens as Shop Floor. The assistant could read
+  production details such as routing and cut lengths for these employees, but not prices, costs,
+  billing, pay or contact details.
+- The assistant would not save changes from the terminal. It would file a change request that the
+  appropriate supervisor approves or rejects in Open ERP on their own computer, and the requester
+  would be told the result.
+- Messages sent through the assistant would be marked as sent on the employee's behalf.
+- When the session times out or the employee signs out, the assistant would close and its chat
+  would be cleared for the next person.
 
-- Use an existing language model rather than train one from scratch.
-- Support a locally hosted model, so business information can remain on the shop's own hardware.
-- Get live facts from Open ERP rather than relying on the model's memory.
-- Follow the signed-in employee's module permissions, with safety checks enforced by Open ERP itself.
-- Show proposed changes for approval; never use unrestricted database access.
-
-No model or release has been chosen.
+This depends on the PostgreSQL server and Linux support. Who approves which changes, and whether
+terminal sign-in needs a PIN, are still open questions. The proposed design is recorded in
+[ADR 0024](https://github.com/tjd10684-bit/Open-ERP-DEV/blob/main/docs/adr/0024-agent-terminal-role.md).
 
 ### Preparing invoice emails in the customer's order thread
 
