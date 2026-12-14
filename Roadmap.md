@@ -10,6 +10,7 @@ alongside the longer-term plans below.
 | Status | Meaning |
 | --- | --- |
 | **Available for testing** | Included in a published release and needs real-world feedback |
+| **In development** | In the source tree, but not included in a published tester release |
 | **Planned** | Expected work whose broad direction has been agreed |
 | **Exploring** | An idea being evaluated; it may change substantially or not be built |
 
@@ -54,6 +55,29 @@ Material Planner plan saves after approval in the assistant's chat.
 The Agent API is off by default. Use it only with a disposable training database, not live shop
 data. A paired assistant may send returned data to its selected AI model.
 
+## In development
+
+### Simultaneous multi-user database support
+
+Allow several computers to work in the same company database at the same time using PostgreSQL, while
+keeping SQLite available for single-user installations.
+
+**0.3.0 development milestone (not released to testers):** The optional local API now handles
+Master Schedule reads and comment edits, Contact Registry, core PO Builder workflows, and core
+Invoice Builder workflows including payments. It is off by default; single-user SQLite operation
+is unchanged.
+
+Invoice reads, edits and payments were verified with an isolated PostgreSQL training copy, and a
+PO backup and restore was tested. On PostgreSQL, deleting a PO requires a successful recovery
+snapshot before any records are removed. PO and invoice prices now use the same floating-point
+precision as SQLite.
+
+In the planned server setup, clients will connect to the Open ERP API, not directly to PostgreSQL.
+Some workflows still access the database directly. More workflows, simultaneous-edit testing, and
+server setup and recovery validation are needed before moving live shop data. See the
+[API pilot](https://github.com/tjd10684-bit/Open-ERP-DEV/tree/main/packages/erp-api) and
+[server setup draft](https://github.com/tjd10684-bit/Open-ERP-DEV/blob/main/docs/postgresql-server.md).
+
 ## Planned
 
 ### Wired Mitutoyo measurement module
@@ -61,27 +85,6 @@ data. A paired assistant may send returned data to its selected AI model.
 Plan to add a measurement module for wired Mitutoyo instruments, complementing the experimental
 U-WAVE wireless module. The supported instrument models and connection method have not yet been
 selected; compatibility and hardware will need testing.
-
-### Simultaneous multi-user database support
-
-Allow several computers to work in the same company database at the same time using PostgreSQL, while
-keeping SQLite available for single-user installations.
-
-The proposed design has each Open ERP computer connect directly to a PostgreSQL server. Before this is
-considered ready, it must handle simultaneous edits, transactions, database updates, user access and
-reliable backups, and include an approachable server setup guide.
-
-This is a pre-1.0 milestone. We are about to start planning the move to PostgreSQL on a Linux
-server: a small, always-on tower in our shop that hosts the database for the other Open ERP
-computers. Computers outside the shop would reach it through a VPN; the database would not be
-exposed to the internet. **We have not purchased the server hardware yet.**
-
-Before our own records move, we plan to test with made-up data: copying an SQLite database to
-PostgreSQL, several people working at once, and restoring from backups. Backups would run
-automatically to an external drive, with an encrypted copy kept off-site.
-
-We will document the hardware we use for the implementation, together with the setup and testing
-results. This is a plan for testing, not a tested server recommendation.
 
 ### Open ERP on Linux, with a Linux installer
 

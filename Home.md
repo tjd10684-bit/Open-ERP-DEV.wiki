@@ -36,7 +36,8 @@ inspection.
 - **[Files and Folders](Files-and-Folders):** where your database, documents and other files are saved.
 - **[Backups and Google Drive](Backups-and-Google-Drive):** protect your records and documents, with
   links to Google's desktop setup guides.
-- **[Roadmap](Roadmap):** what is available for testing, what is planned and what is being explored.
+- **[Roadmap](Roadmap):** what is available for testing, the unreleased 0.3.0 API and PostgreSQL
+  milestone, and what's planned or being explored.
 - **[Measurement Modules](Measurement-Modules):** connect supported gauges or build your own module.
 - **[U-WAVE Setup and Troubleshooting](U-WAVE-Setup-and-Troubleshooting):** connect a Mitutoyo
   receiver or Bluetooth bridge and check common connection problems.
