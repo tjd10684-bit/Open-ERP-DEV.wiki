@@ -171,6 +171,15 @@ This depends on the PostgreSQL server and Linux support. Who approves which chan
 terminal sign-in needs a PIN, are still open questions. The proposed design is recorded in
 [ADR 0024](https://github.com/tjd10684-bit/Open-ERP-DEV/blob/main/docs/adr/0024-agent-terminal-role.md).
 
+### Phone scanning on the shop floor
+
+Employees could use a phone to scan a job traveler and then a material tag, attaching the material
+certificate at the saw step instead of after the job is finished. The current direction is a mobile
+web page served by the Open ERP API, not an app-store app.
+
+This depends on the PostgreSQL server and on per-user permissions in the API. See
+[Mobile App Design Notes](Mobile-App-Design-Notes).
+
 ### Preparing invoice emails in the customer's order thread
 
 An assistant could help find the email conversation for a customer's purchase order, attach the
