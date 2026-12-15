@@ -40,6 +40,8 @@ inspection.
   links to Google's desktop setup guides.
 - **[Roadmap](Roadmap):** what is available for testing, the unreleased 0.3.0 API and PostgreSQL
   milestone, and what's planned or being explored.
+- **[Architecture and API Progress](Architecture-and-API-Progress):** diagrams of how Open ERP's
+  parts connect, and which modules use the in-development application API so far.
 - **[Mobile App Design Notes](Mobile-App-Design-Notes):** early design notes for scanning travelers
   and material tags from a phone.
 - **[Measurement Modules](Measurement-Modules):** connect supported gauges or build your own module.

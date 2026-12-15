@@ -6,6 +6,7 @@
 - [Files and Folders](Files-and-Folders)
 - [Backups and Google Drive](Backups-and-Google-Drive)
 - [Roadmap](Roadmap)
+- [Architecture and API Progress](Architecture-and-API-Progress)
 - [Mobile App Design Notes](Mobile-App-Design-Notes)
 - [Measurement Modules](Measurement-Modules)
 - [U-WAVE Setup and Troubleshooting](U-WAVE-Setup-and-Troubleshooting)

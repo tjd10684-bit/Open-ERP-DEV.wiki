@@ -83,9 +83,11 @@ Allow several computers to work in the same company database at the same time us
 keeping SQLite available for single-user installations.
 
 **0.3.0 development milestone (not released to testers):** The opt-in application API pilot in
-the source tree covers selected Master Schedule actions and core workflows in Contact Registry,
-Part Builder, Quote Builder, PO Builder, Invoicing, Employee Registry and Time Tracker. It is off
-by default. The released Windows app continues to use SQLite.
+the source tree covers core workflows in Part Builder, Quote Builder, PO Builder, Job Builder,
+Invoice Builder, Contact Registry, Employee Registry, Time Tracker and Material Certificates, most
+of Master Schedule including the Shop Board, and part of Quality Builder. It is off by default.
+The released Windows app continues to use SQLite. See
+[Architecture and API Progress](Architecture-and-API-Progress) for diagrams and a module-by-module list.
 
 Selected API workflows and PO backup and restore have been tested with disposable PostgreSQL
 databases. That does not make the server ready for live use. Some workflows still access the

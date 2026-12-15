@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 812" width="1000" height="812" role="img" aria-labelledby="d1t d1d">
+  <title id="d1t">Open ERP system overview</title>
+  <desc id="d1d">Office PCs, shop hardware and the Edgar assistant connect to the Open ERP desktop app. The app's 18 modules reach data either directly or, in API mode, through the Open ERP API. Both paths use the shared qms_common library, which stores data in a SQLite file or PostgreSQL, a shared document folder and recovery snapshots. GitHub Releases, the BLS price index and this PC's settings feed the app. Phones and browsers are planned to connect to the API.</desc>
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .bg { fill: #ffffff; }
+    .b { fill: #f6f8fa; stroke: #d1d9e0; stroke-width: 1; }
+    .f { fill: none; stroke: #d1d9e0; stroke-width: 1.4; }
+    .api { stroke: #0969da; stroke-width: 2; }
+    .pl { stroke-dasharray: 6 4; }
+    .h { fill: #1f2328; font-size: 14px; font-weight: 600; }
+    .h2 { fill: #1f2328; font-size: 13px; font-weight: 600; }
+    .m { fill: #1f2328; font-size: 12px; }
+    .s { fill: #59636e; font-size: 12px; }
+    .k { fill: #59636e; font-size: 11px; letter-spacing: .08em; }
+    .w { stroke: #1f2328; stroke-width: 1.3; fill: none; }
+    .wb { stroke: #0969da; stroke-width: 2; fill: none; }
+    .ah { fill: #1f2328; }
+    .ahb { fill: #0969da; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .b { fill: #151b23; stroke: #3d444d; }
+      .f { stroke: #3d444d; }
+      .api, .wb { stroke: #4493f8; }
+      .ahb { fill: #4493f8; }
+      .h, .h2, .m { fill: #e6edf3; }
+      .s, .k { fill: #9198a1; }
+      .w { stroke: #e6edf3; }
+      .ah { fill: #e6edf3; }
+    }
+  </style>
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="a1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahb"/></marker>
+  </defs>
+  <rect class="bg" width="1000" height="812"/>
+
+  <text class="k" x="790" y="16">LEGEND</text>
+  <line class="w" x1="790" y1="36" x2="826" y2="36"/><text class="s" x="834" y="40">in use today</text>
+  <line class="w pl" x1="790" y1="58" x2="826" y2="58"/><text class="s" x="834" y="62">planned</text>
+  <line class="wb" x1="790" y1="80" x2="826" y2="80"/><text class="s" x="834" y="84">API mode (opt-in)</text>
+
+  <text class="k" x="20" y="16">PEOPLE AND DEVICES</text>
+  <rect class="b" x="20" y="24" width="230" height="68" rx="6"/>
+  <text class="h" x="36" y="50">Office PCs &amp; stations</text>
+  <text class="s" x="36" y="70">Windows desktop app</text>
+  <rect class="b" x="270" y="24" width="230" height="68" rx="6"/>
+  <text class="h" x="286" y="50">Shop hardware</text>
+  <text class="s" x="286" y="68">gauges, Mitutoyo software,</text>
+  <text class="s" x="286" y="84">label printers, scanners</text>
+  <rect class="b" x="520" y="24" width="240" height="68" rx="6"/>
+  <text class="h" x="536" y="50">Edgar (AI assistant)</text>
+  <text class="s" x="536" y="70">same PC; training databases only</text>
+
+  <path class="w" d="M135 92 V134" marker-end="url(#a1)"/>
+  <path class="w" d="M442 92 V134" marker-end="url(#a1)"/>
+  <path class="w" d="M640 92 V134" marker-end="url(#a1)"/>
+
+  <rect class="f" x="20" y="118" width="740" height="300" rx="8"/>
+  <rect class="b" x="36" y="136" width="300" height="70" rx="6"/>
+  <text class="h2" x="50" y="158">Shell</text>
+  <text class="s" x="50" y="177">sidebar &amp; ribbon · sign-in &amp; permissions</text>
+  <text class="s" x="50" y="194">To Do · drafts · backups · tour · updates</text>
+  <rect class="b" x="348" y="136" width="188" height="70" rx="6"/>
+  <text class="h2" x="362" y="158">Device modules</text>
+  <text class="s" x="362" y="177">separate helper programs</text>
+  <text class="s" x="362" y="194">capture gauge readings</text>
+  <rect class="b" x="548" y="136" width="196" height="70" rx="6"/>
+  <text class="h2" x="562" y="158">Agent API</text>
+  <text class="s" x="562" y="177">Edgar's door on 127.0.0.1</text>
+  <text class="s" x="562" y="194">reads + approved actions</text>
+
+  <rect class="b" x="36" y="218" width="168" height="150" rx="6"/>
+  <text class="h2" x="48" y="238">Job Pipeline</text>
+  <text class="m" x="48" y="258">Part Builder ✓</text>
+  <text class="m" x="48" y="276">Quote Builder ✓</text>
+  <text class="m" x="48" y="294">PO Builder ✓</text>
+  <text class="m" x="48" y="312">Job Builder ✓</text>
+  <text class="m" x="48" y="330">Quality Builder ◐</text>
+  <text class="m" x="48" y="348">Invoice Builder ✓</text>
+  <rect class="b" x="216" y="218" width="168" height="150" rx="6"/>
+  <text class="h2" x="228" y="238">Planning &amp; Reports</text>
+  <text class="m" x="228" y="258">Master Schedule ◐</text>
+  <text class="m" x="228" y="276">Crystal Ball</text>
+  <text class="m" x="228" y="294">Material Planner</text>
+  <rect class="b" x="396" y="218" width="168" height="150" rx="6"/>
+  <text class="h2" x="408" y="238">Business Operations</text>
+  <text class="m" x="408" y="258">Employee Registry ✓</text>
+  <text class="m" x="408" y="276">Time Tracker ✓</text>
+  <text class="m" x="408" y="294">Contact Registry ✓</text>
+  <text class="m" x="408" y="312">Sales</text>
+  <text class="m" x="408" y="330">Expense Tracker</text>
+  <text class="m" x="408" y="348">Finance</text>
+  <rect class="b" x="576" y="218" width="168" height="150" rx="6"/>
+  <text class="h2" x="588" y="238">Quality &amp; Tooling</text>
+  <text class="m" x="588" y="258">Metrology Library</text>
+  <text class="m" x="588" y="276">Material Certificates ✓</text>
+  <text class="m" x="588" y="294">Tooling Library</text>
+
+  <text class="h" x="36" y="400">Open ERP desktop app — one window</text>
+  <text class="s" x="372" y="400">✓ uses the API in API mode   ◐ partly   no mark: not yet</text>
+
+  <rect class="b" x="790" y="128" width="190" height="64" rx="6"/>
+  <text class="h2" x="806" y="152">GitHub Releases</text>
+  <text class="s" x="806" y="172">app and module updates</text>
+  <path class="w" d="M790 160 H762" marker-end="url(#a1)"/>
+  <rect class="b" x="790" y="206" width="190" height="64" rx="6"/>
+  <text class="h2" x="806" y="230">BLS price index</text>
+  <text class="s" x="806" y="250">inflation-adjusted pricing</text>
+  <path class="w" d="M790 238 H762" marker-end="url(#a1)"/>
+  <rect class="b" x="790" y="284" width="190" height="104" rx="6"/>
+  <text class="h2" x="806" y="308">This PC's settings</text>
+  <text class="s" x="806" y="328">chosen database</text>
+  <text class="s" x="806" y="344">document folder location</text>
+  <text class="s" x="806" y="360">PostgreSQL password in</text>
+  <text class="s" x="806" y="376">Windows Credential Manager</text>
+  <path class="w" d="M790 336 H762" marker-end="url(#a1)"/>
+
+  <text class="k" x="20" y="452">DATA ACCESS</text>
+  <path class="w" d="M170 418 V460" marker-end="url(#a1)"/>
+  <text class="s" x="180" y="444">default</text>
+  <path class="wb" d="M550 418 V460" marker-end="url(#a1b)"/>
+  <text class="s" x="560" y="444">OPEN_ERP_API=1</text>
+  <rect class="b" x="20" y="462" width="300" height="104" rx="6"/>
+  <text class="h2" x="36" y="486">Direct database access</text>
+  <text class="s" x="36" y="506">each module's own store code</text>
+  <text class="s" x="36" y="524">default for everyone today</text>
+  <text class="s" x="36" y="542">also Edgar's read-only queries</text>
+  <rect class="b api" x="340" y="462" width="420" height="104" rx="6"/>
+  <text class="h2" x="356" y="486">Open ERP API (FastAPI)</text>
+  <text class="s" x="356" y="506">runs inside the app on 127.0.0.1, new token each launch</text>
+  <text class="s" x="356" y="524">remote stores → HTTP → the same module rules</text>
+  <text class="s" x="356" y="542">planned: runs on the shop server for multi-user</text>
+  <rect class="b pl" x="790" y="470" width="190" height="80" rx="6"/>
+  <text class="h2" x="806" y="494">Phones &amp; browsers</text>
+  <text class="s" x="806" y="514">planned: QR scans</text>
+  <text class="s" x="806" y="530">and status checks</text>
+  <path class="wb pl" d="M790 510 H762" marker-end="url(#a1b)"/>
+
+  <text class="k" x="20" y="592">SHARED CODE</text>
+  <path class="w" d="M170 566 V598" marker-end="url(#a1)"/>
+  <path class="wb" d="M550 566 V598" marker-end="url(#a1b)"/>
+  <rect class="b" x="20" y="600" width="740" height="70" rx="6"/>
+  <text class="h2" x="36" y="624">qms_common (shared library)</text>
+  <text class="s" x="36" y="643">database connections, write locks and schema setup · PostgreSQL adapter</text>
+  <text class="s" x="36" y="660">document folders · recovery snapshots · theme · sessions · company profile</text>
+
+  <text class="k" x="20" y="694">STORAGE</text>
+  <path class="w" d="M105 670 V700" marker-end="url(#a1)"/>
+  <path class="w pl" d="M290 670 V700" marker-end="url(#a1)"/>
+  <path class="w" d="M480 670 V700" marker-end="url(#a1)"/>
+  <path class="w" d="M672 670 V700" marker-end="url(#a1)"/>
+  <rect class="b" x="20" y="702" width="170" height="96" rx="6"/>
+  <text class="h2" x="34" y="726">SQLite file</text>
+  <text class="s" x="34" y="746">single-user default</text>
+  <text class="s" x="34" y="762">one file per database</text>
+  <rect class="b pl" x="205" y="702" width="170" height="96" rx="6"/>
+  <text class="h2" x="219" y="726">PostgreSQL</text>
+  <text class="s" x="219" y="746">multi-user (planned)</text>
+  <text class="s" x="219" y="762">tested on temporary</text>
+  <text class="s" x="219" y="778">databases</text>
+  <rect class="b" x="390" y="702" width="180" height="96" rx="6"/>
+  <text class="h2" x="404" y="726">Document folder</text>
+  <text class="s" x="404" y="746">shared by every PC:</text>
+  <text class="s" x="404" y="762">customer, certificate,</text>
+  <text class="s" x="404" y="778">finance, employee files</text>
+  <rect class="b" x="585" y="702" width="175" height="96" rx="6"/>
+  <text class="h2" x="599" y="726">Recovery snapshots</text>
+  <text class="s" x="599" y="746">SQLite copy + exports</text>
+  <text class="s" x="599" y="762">pg_dump archives</text>
+  <text class="s" x="599" y="778">for PostgreSQL</text>
+</svg>

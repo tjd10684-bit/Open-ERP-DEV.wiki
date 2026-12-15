@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-labelledby="d2t d2d">
+  <title id="d2t">How Open ERP modules share data</title>
+  <desc id="d2d">The job pipeline runs Part Builder, Quote Builder, PO Builder, Job Builder, Quality Builder, then Invoice Builder. Contact Registry, Employee Registry, Tooling Library, Material Certificates and Metrology Library supply reference data to the pipeline. Master Schedule, Crystal Ball, Material Planner and Finance read pipeline records; Expense Tracker feeds Finance.</desc>
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .bg { fill: #ffffff; }
+    .b { fill: #f6f8fa; stroke: #d1d9e0; stroke-width: 1; }
+    .h2 { fill: #1f2328; font-size: 13px; font-weight: 600; }
+    .m { fill: #1f2328; font-size: 12px; }
+    .s { fill: #59636e; font-size: 12px; }
+    .k { fill: #59636e; font-size: 11px; letter-spacing: .08em; }
+    .w { stroke: #1f2328; stroke-width: 1.3; fill: none; }
+    .ah { fill: #1f2328; }
+    .c { text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .b { fill: #151b23; stroke: #3d444d; }
+      .h2, .m { fill: #e6edf3; }
+      .s, .k { fill: #9198a1; }
+      .w { stroke: #e6edf3; }
+      .ah { fill: #e6edf3; }
+    }
+  </style>
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+  </defs>
+  <rect class="bg" width="1000" height="480"/>
+
+  <text class="k" x="25" y="20">PLANNING, REPORTS AND MONEY</text>
+  <rect class="b" x="25" y="30" width="176" height="80" rx="6"/>
+  <text class="h2 c" x="113" y="52">Master Schedule</text>
+  <text class="s c" x="113" y="70">order lines, Shop Board,</text>
+  <text class="s c" x="113" y="86">payments, closing lines</text>
+  <text class="m c" x="113" y="102">◐ mostly on the API</text>
+  <rect class="b" x="218" y="30" width="176" height="80" rx="6"/>
+  <text class="h2 c" x="306" y="52">Crystal Ball</text>
+  <text class="s c" x="306" y="70">projections and</text>
+  <text class="s c" x="306" y="86">pricing analysis</text>
+  <text class="m c" x="306" y="102">not on the API yet</text>
+  <rect class="b" x="411" y="30" width="176" height="80" rx="6"/>
+  <text class="h2 c" x="499" y="52">Material Planner</text>
+  <text class="s c" x="499" y="70">weekly material plans</text>
+  <text class="m c" x="499" y="102">not on the API yet</text>
+  <rect class="b" x="604" y="30" width="176" height="80" rx="6"/>
+  <text class="h2 c" x="692" y="52">Finance</text>
+  <text class="s c" x="692" y="70">cash, receivables,</text>
+  <text class="s c" x="692" y="86">General Ledger</text>
+  <text class="m c" x="692" y="102">not on the API yet</text>
+  <rect class="b" x="797" y="30" width="176" height="80" rx="6"/>
+  <text class="h2 c" x="885" y="52">Expense Tracker</text>
+  <text class="s c" x="885" y="70">purchases and</text>
+  <text class="s c" x="885" y="86">expenses</text>
+  <text class="m c" x="885" y="102">not on the API yet</text>
+  <path class="w" d="M797 70 H782" marker-end="url(#a2)"/>
+
+  <path class="w" d="M113 132 H692 M113 110 V132 M306 110 V132 M499 110 V132 M692 110 V132"/>
+  <path class="w" d="M560 186 V134" marker-end="url(#a2)"/>
+  <text class="s" x="572" y="164">they read orders, jobs, quotes and invoices</text>
+
+  <text class="k" x="25" y="176">JOB PIPELINE</text>
+  <rect class="b" x="25" y="186" width="140" height="80" rx="6"/>
+  <text class="h2 c" x="95" y="210">Part Builder</text>
+  <text class="s c" x="95" y="230">routing &amp; part cost</text>
+  <text class="m c" x="95" y="250">✓ on the API</text>
+  <rect class="b" x="187" y="186" width="140" height="80" rx="6"/>
+  <text class="h2 c" x="257" y="210">Quote Builder</text>
+  <text class="s c" x="257" y="230">prices by quantity</text>
+  <text class="m c" x="257" y="250">✓ on the API</text>
+  <rect class="b" x="349" y="186" width="140" height="80" rx="6"/>
+  <text class="h2 c" x="419" y="210">PO Builder</text>
+  <text class="s c" x="419" y="230">customer orders</text>
+  <text class="m c" x="419" y="250">✓ on the API</text>
+  <rect class="b" x="511" y="186" width="140" height="80" rx="6"/>
+  <text class="h2 c" x="581" y="210">Job Builder</text>
+  <text class="s c" x="581" y="230">jobs &amp; travelers</text>
+  <text class="m c" x="581" y="250">✓ on the API</text>
+  <rect class="b" x="673" y="186" width="140" height="80" rx="6"/>
+  <text class="h2 c" x="743" y="210">Quality Builder</text>
+  <text class="s c" x="743" y="230">inspections</text>
+  <text class="m c" x="743" y="250">◐ partly</text>
+  <rect class="b" x="835" y="186" width="140" height="80" rx="6"/>
+  <text class="h2 c" x="905" y="210">Invoice Builder</text>
+  <text class="s c" x="905" y="230">invoices &amp; payments</text>
+  <text class="m c" x="905" y="250">✓ on the API</text>
+  <path class="w" d="M165 226 H185" marker-end="url(#a2)"/>
+  <path class="w" d="M327 226 H347" marker-end="url(#a2)"/>
+  <path class="w" d="M489 226 H509" marker-end="url(#a2)"/>
+  <path class="w" d="M651 226 H671" marker-end="url(#a2)"/>
+  <path class="w" d="M813 226 H833" marker-end="url(#a2)"/>
+
+  <path class="w" d="M560 320 V268" marker-end="url(#a2)"/>
+  <text class="s" x="572" y="298">looked up while quoting, ordering, building and inspecting</text>
+  <path class="w" d="M113 320 H885 M113 320 V340 M306 320 V340 M499 320 V340 M692 320 V340 M885 320 V340"/>
+
+  <rect class="b" x="25" y="340" width="176" height="72" rx="6"/>
+  <text class="h2 c" x="113" y="362">Contact Registry</text>
+  <text class="s c" x="113" y="380">customers &amp; suppliers</text>
+  <text class="m c" x="113" y="398">✓ on the API</text>
+  <rect class="b" x="218" y="340" width="176" height="72" rx="6"/>
+  <text class="h2 c" x="306" y="362">Employee Registry</text>
+  <text class="s c" x="306" y="380">people &amp; sign-in</text>
+  <text class="m c" x="306" y="398">✓ on the API</text>
+  <rect class="b" x="411" y="340" width="176" height="72" rx="6"/>
+  <text class="h2 c" x="499" y="362">Tooling Library</text>
+  <text class="s c" x="499" y="380">tools &amp; tooling churn</text>
+  <text class="m c" x="499" y="398">not on the API yet</text>
+  <rect class="b" x="604" y="340" width="176" height="72" rx="6"/>
+  <text class="h2 c" x="692" y="362">Material Certificates</text>
+  <text class="s c" x="692" y="380">certificate PDFs</text>
+  <text class="m c" x="692" y="398">✓ on the API</text>
+  <rect class="b" x="797" y="340" width="176" height="72" rx="6"/>
+  <text class="h2 c" x="885" y="362">Metrology Library</text>
+  <text class="s c" x="885" y="380">gauges &amp; calibration</text>
+  <text class="m c" x="885" y="398">not on the API yet</text>
+  <text class="k" x="25" y="432">SHARED REFERENCE DATA</text>
+  <text class="s" x="25" y="452">Time Tracker (✓) works from Employee Registry, and Sales (not yet) from Contact Registry.</text>
+  <text class="s" x="25" y="470">Every link goes through the shared database, or the API in API mode. Screens also open records in each other, e.g. Master Schedule → Invoice Builder.</text>
+</svg>
