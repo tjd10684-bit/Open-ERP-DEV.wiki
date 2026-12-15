@@ -79,11 +79,17 @@ and official Google Drive for desktop setup links.
 
 ## One computer at a time
 
-Open ERP currently uses a single-user SQLite database. Do not open the same database from two
-computers at once, including through a cloud-synced folder.
+The released Open ERP installer uses a single-user SQLite database. Do not open the same database
+from two computers at once, including through a cloud-synced folder.
 
-When moving between computers, close Open ERP and let synchronization finish before opening the
-database elsewhere. Simultaneous multi-user support is [planned](Roadmap#planned).
+When moving between computers, close Open ERP and let synchronization finish on both computers
+before opening the database elsewhere. Open ERP 0.2.23 and later can warn that a synced copy is
+out of date or in use, but those warnings depend on synchronization and do not prevent concurrent
+access. If you see **Database Copy Is Out of Date**, wait for the newer copy and choose **Retry**,
+or exit and check the sync status.
+
+Simultaneous multi-user support is
+[in development and not yet released](Roadmap#simultaneous-multi-user-database-support).
 
 ## Idle timeout
 
@@ -98,8 +104,14 @@ check immediately.
 Updates are never installed automatically: you choose whether to download and install them. Open ERP
 verifies a downloaded installer against the release checksum before running it.
 
-Before updating, read the release's **Before updating** notes. Some releases require every computer
+Before updating, read the release's update instructions. Some releases require every computer
 using the database to be updated before anyone uses their new features.
+
+**Upgrading to 0.2.23 on a shared or synced database:** Create a recovery snapshot, back up the
+document folder and close Open ERP on every PC. Follow the
+[0.2.23 release instructions](https://github.com/tjd10684-bit/Open-ERP-Downloads/releases/tag/v0.2.23)
+to run the downloaded installer directly on each PC before reopening the database. Older versions
+do not participate in the database copy checks.
 
 ## Optional label and tag files
 

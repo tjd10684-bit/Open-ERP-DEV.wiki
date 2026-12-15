@@ -4,15 +4,17 @@ Open ERP is a free, open-source Windows desktop suite for small machine shops. I
 costing, quotes, customer orders, jobs, inspection, scheduling, invoicing and business records into
 one application.
 
-> **Project status:** Open ERP is in active pre-1.0 development and is released for testing.
-> Expect changes between releases, and keep independent backups of important data. "Open ERP" is a
-> working name; a permanent name will be chosen before a wider public release.
+> **Project status:** The [latest Windows installer](https://github.com/tjd10684-bit/Open-ERP-Downloads/releases/latest)
+> is a pre-1.0 tester release. The application API and PostgreSQL multi-user support are still in
+> development, not part of that installer. Expect changes and keep independent backups of important
+> data. "Open ERP" is a working name.
 
 ## Your business. Your data. Your files.
 
 Open ERP organizes your information; it does not own it.
 
-- Records are stored in an ordinary SQLite database file that you choose and control.
+- In the released desktop app, records are stored in an ordinary SQLite database file that you
+  choose and control. Use it from only one computer at a time.
 - Recovery snapshots include readable JSON exports of those records.
 - Drawings, certificates, inspection workbooks and other documents remain ordinary files in your
   document folder.
@@ -50,10 +52,12 @@ inspection.
 
 | Repository | Purpose |
 | --- | --- |
-| [Open-ERP-DEV](https://github.com/tjd10684-bit/Open-ERP-DEV) | Source code, tests, developer documentation and issues |
-| [Open-ERP-Downloads](https://github.com/tjd10684-bit/Open-ERP-Downloads/releases) | Windows installers, release notes, checksums and source archives |
-| [Open-ERP-Module-SDK](https://github.com/tjd10684-bit/Open-ERP-Module-SDK) | MIT-licensed toolkit for writing measurement modules |
-| [U-wave-module](https://github.com/tjd10684-bit/U-wave-module) | Experimental Mitutoyo U-WAVE measurement module |
+| [Open-ERP-DEV](https://github.com/tjd10684-bit/Open-ERP-DEV) | Source code, tests, developer documentation and issues. Development features can be ahead of the installer. |
+| [Open-ERP-Downloads](https://github.com/tjd10684-bit/Open-ERP-Downloads/releases) | Published Windows installers, release notes, checksums and matching source archives. |
+| [Open-ERP-Module-SDK](https://github.com/tjd10684-bit/Open-ERP-Module-SDK) | MIT-licensed developer toolkit for measurement-device modules; not needed to install a packaged module. |
+| [U-wave-module](https://github.com/tjd10684-bit/U-wave-module) | Separately downloadable Mitutoyo U-WAVE module. An experimental Windows tester preview with limited hardware validation. |
+| [Agent-Edgar](https://github.com/tjd10684-bit/Agent-Edgar) | Experimental assistant from source, with a VS Code extension and a desktop chat prototype. Not bundled with Open ERP; use only with disposable training data. |
+| [Open-ERP-Agent-SDK](https://github.com/tjd10684-bit/Open-ERP-Agent-SDK) | MIT-licensed protocol and Python client for the opt-in training-only Agent API. Separate from the measurement SDK and the application API pilot. |
 
 ## Questions, problems and ideas
 

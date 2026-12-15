@@ -9,7 +9,7 @@ alongside the longer-term plans below.
 
 | Status | Meaning |
 | --- | --- |
-| **Available for testing** | Included in a published release and needs real-world feedback |
+| **Available for testing** | Available in a published Open ERP or companion release and needs real-world feedback |
 | **In development** | In the source tree, but not included in a published tester release |
 | **Planned** | Expected work whose broad direction has been agreed |
 | **Exploring** | An idea being evaluated; it may change substantially or not be built |
@@ -19,6 +19,21 @@ Released changes are described in the
 suggestions can be raised in [Open-ERP-DEV issues](https://github.com/tjd10684-bit/Open-ERP-DEV/issues).
 
 ## Available for testing
+
+### Recent desktop releases
+
+- **[0.2.23](https://github.com/tjd10684-bit/Open-ERP-Downloads/releases/tag/v0.2.23), current Windows
+  tester release:** Finance added a general ledger, cash-basis reports, accounts payable, opening
+  balances and month close. Blanket closeouts now create a linked job and traveler with the
+  invoice. The release also adds warnings for out-of-date and in-use SQLite copies, but
+  [still requires one computer at a time](Getting-Started#one-computer-at-a-time). Start with an
+  example or training database to try the new Finance workflows.
+- **[0.2.22](https://github.com/tjd10684-bit/Open-ERP-Downloads/releases/tag/v0.2.22):** Crystal Ball
+  Pricing compares historical selling prices, saved build costs and proposed margins without
+  changing quotes or orders. Quote Builder shows tier margins with shop-wide color thresholds.
+- **[0.2.21](https://github.com/tjd10684-bit/Open-ERP-Downloads/releases/tag/v0.2.21):** Master
+  Schedule added closeout invoices for unreleased blanket quantities and a click-to-select
+  **Finish through...** action on the Shop Board.
 
 ### Assemblies
 
@@ -46,14 +61,19 @@ needed with more hardware, including in-app module updates and wireless connecti
 
 ### Optional assistant integration
 
-Open ERP 0.2.20 added an opt-in Agent API, so a separately installed assistant such as
-[Edgar](https://github.com/tjd10684-bit/Agent-Edgar) can answer questions from a **training
-database**. It follows the signed-in employee's module permissions, can open modules and saved
-records, and proposes build-step edits for review in Part Builder. Adding open PO lines to a weekly
-Material Planner plan saves after approval in the assistant's chat.
+[Open ERP 0.2.20](https://github.com/tjd10684-bit/Open-ERP-Downloads/releases/tag/v0.2.20) added an
+opt-in **Agent API**. A separately installed assistant such as
+[Edgar](https://github.com/tjd10684-bit/Agent-Edgar) can answer questions from a training database,
+open modules and saved records, and propose build-step edits for review in Part Builder. Adding
+open PO lines to a weekly Material Planner plan saves after approval in the assistant's chat.
+Edgar's VS Code extension and desktop chat prototype are available from its source repository, not
+the ERP installer. The [Agent SDK](https://github.com/tjd10684-bit/Open-ERP-Agent-SDK) documents
+the pairing protocol and provides a Python client for developers.
 
-The Agent API is off by default. Use it only with a disposable training database, not live shop
-data. A paired assistant may send returned data to its selected AI model.
+The Agent API is off by default and checks the signed-in employee's module permissions. Use it only
+with a disposable training database, not live shop data: Open ERP cannot verify that the database
+you select is a training copy. A paired assistant may send returned data to its selected AI model.
+This is not the application API being developed for multi-user access.
 
 ## In development
 
@@ -62,20 +82,20 @@ data. A paired assistant may send returned data to its selected AI model.
 Allow several computers to work in the same company database at the same time using PostgreSQL, while
 keeping SQLite available for single-user installations.
 
-**0.3.0 development milestone (not released to testers):** The optional local API now handles
-Master Schedule reads and comment edits, Contact Registry, core PO Builder workflows, and core
-Invoice Builder workflows including payments. It is off by default; single-user SQLite operation
-is unchanged.
+**0.3.0 development milestone (not released to testers):** The opt-in application API pilot in
+the source tree covers selected Master Schedule actions and core workflows in Contact Registry,
+Part Builder, Quote Builder, PO Builder, Invoicing, Employee Registry and Time Tracker. It is off
+by default. The released Windows app continues to use SQLite.
 
-Invoice reads, edits and payments were verified with an isolated PostgreSQL training copy, and a
-PO backup and restore was tested. On PostgreSQL, deleting a PO requires a successful recovery
-snapshot before any records are removed. PO and invoice prices now use the same floating-point
-precision as SQLite.
+Selected API workflows and PO backup and restore have been tested with disposable PostgreSQL
+databases. That does not make the server ready for live use. Some workflows still access the
+database directly or handle documents locally. Server-side user permissions, simultaneous-edit
+testing, and deployment and recovery validation are still needed.
 
-In the planned server setup, clients will connect to the Open ERP API, not directly to PostgreSQL.
-Some workflows still access the database directly. More workflows, simultaneous-edit testing, and
-server setup and recovery validation are needed before moving live shop data. See the
-[API pilot](https://github.com/tjd10684-bit/Open-ERP-DEV/tree/main/packages/erp-api) and
+In the planned server setup, desktop and future phone clients will connect to the Open ERP API,
+not directly to PostgreSQL. See the
+[API architecture](https://github.com/tjd10684-bit/Open-ERP-DEV/blob/main/docs/adr/0025-application-api-for-every-client.md),
+[pilot coverage](https://github.com/tjd10684-bit/Open-ERP-DEV/tree/main/packages/erp-api) and
 [server setup draft](https://github.com/tjd10684-bit/Open-ERP-DEV/blob/main/docs/postgresql-server.md).
 
 ## Planned

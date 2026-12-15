@@ -129,7 +129,9 @@ or uploaded.
 - Synchronization propagates changes and deletions. Retention cleanup in a synced snapshot folder
   also syncs, so this is not an immutable archive or a replacement for independent backups.
 - Do not use a synced SQLite file from two computers at once. If switching computers, close Open
-  ERP and wait for synchronization to finish before opening it elsewhere.
+  ERP and wait for synchronization to finish on both computers before opening it elsewhere.
+  The [database copy warnings](Getting-Started#one-computer-at-a-time) in 0.2.23 and later are
+  an additional check, not a way to share a live database.
 
 ## Test recovery before you need it
 

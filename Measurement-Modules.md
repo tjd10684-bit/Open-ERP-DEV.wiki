@@ -12,7 +12,7 @@ installer does not include device modules.
 
 | Module | Status | Download |
 | --- | --- | --- |
-| Mitutoyo U-WAVE | Experimental tester preview | [Latest release](https://github.com/tjd10684-bit/U-wave-module/releases/latest) |
+| Mitutoyo U-WAVE | 0.2.1, experimental Windows tester preview | [Latest release](https://github.com/tjd10684-bit/U-wave-module/releases/latest) |
 
 The U-WAVE module has been tested with a USB U-WAVE-R receiver and the U-WAVEPAK-BW Bluetooth bridge
 on one Windows 11 workstation. A **Simulator (demo)** port lets you try its setup and capture workflow
@@ -64,6 +64,12 @@ locations during the normal update check and when you choose **Help > Check for 
 Open ERP always asks before downloading a module update and verifies it against the release checksum.
 Updating the U-WAVE module keeps its links. U-WAVE 0.1.0 must be replaced manually once.
 
+U-WAVE 0.2.1 changes the setup window's light and dark appearance, not its capture behavior.
+If you are upgrading from 0.1.1 and might roll back, back up
+`%LOCALAPPDATA%\Open ERP\module-data\mitutoyo-u-wave\links.json` before saving the new setup.
+The older module cannot read the rewritten settings. See the
+[0.2.1 release notes](https://github.com/tjd10684-bit/U-wave-module/releases/tag/v0.2.1).
+
 ## Build a module
 
 Use the [Open ERP Module SDK](https://github.com/tjd10684-bit/Open-ERP-Module-SDK) to connect another
@@ -74,7 +80,8 @@ brand or type of measuring device.
 - The simulated gauge example runs without hardware.
 - The SDK is MIT-licensed, and a module may use any license, including a proprietary one.
 
-Start with the SDK's [README](https://github.com/tjd10684-bit/Open-ERP-Module-SDK#readme) and its
+Start with the SDK's [README](https://github.com/tjd10684-bit/Open-ERP-Module-SDK#readme), which
+uses the [v1.2.0 source tag](https://github.com/tjd10684-bit/Open-ERP-Module-SDK/tree/v1.2.0), and its
 [simulated gauge example](https://github.com/tjd10684-bit/Open-ERP-Module-SDK/tree/main/examples/simulated-gauge).
 
 ## Mitutoyo reference documents

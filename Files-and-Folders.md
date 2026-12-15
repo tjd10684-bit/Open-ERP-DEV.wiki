@@ -23,6 +23,11 @@ your organization's settings.
 The preferences folder includes the recent database list (`databases.json`) and the local document
 folder lookup (`document_roots.json`). It is not a substitute for backing up your business database.
 
+Open ERP 0.2.23 and later can also write `Shop.open-erp-stamp.json` and
+`Shop.open-erp-in-use.json` beside `Shop.sqlite3`. If you sync a working database between PCs,
+leave these companion files beside it and let them sync. They help warn about a stale or open
+copy; they are not backups or a network lock.
+
 ## A simple arrangement
 
 You choose the locations. For example, a folder under your Windows Documents folder could contain:
