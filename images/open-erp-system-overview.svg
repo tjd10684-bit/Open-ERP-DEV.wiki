@@ -98,7 +98,7 @@
   <text class="m" x="588" y="294">Tooling Library</text>
 
   <text class="h" x="36" y="400">Open ERP desktop app — one window</text>
-  <text class="s" x="372" y="400">✓ uses the API in API mode   ◐ partly   no mark: not yet</text>
+  <text class="s" x="372" y="400">✓ uses the API in API mode · ◐ partly · no mark: not yet</text>
 
   <rect class="b" x="790" y="128" width="190" height="64" rx="6"/>
   <text class="h2" x="806" y="152">GitHub Releases</text>
